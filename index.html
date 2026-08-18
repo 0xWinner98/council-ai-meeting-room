@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Council AI Meeting Room — AI 会议室</title>
+<meta name="description" content="让多个 AI 开会互相挑错，帮小团队把 AI 初稿变成能交付的内容。">
+<meta property="og:title" content="Council AI Meeting Room — AI 会议室">
+<meta property="og:description" content="让多个 AI 开会互相挑错，帮小团队把 AI 初稿变成能交付的内容。">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --ink:#1d1d1f; --sub:#6e6e73; --faint:#86868b;
+    --bg:#f5f5f7; --card:#ffffff; --line:#e8e8ed;
+    --accent:#F0B252; --deep:#16161A;
+    --max:760px;
+  }
+  *{box-sizing:border-box; -webkit-font-smoothing:antialiased;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font:17px/1.62 -apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    letter-spacing:-0.011em;
+  }
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 22px;}
+
+  /* hero */
+  .hero{background:linear-gradient(180deg,#26262B 0%,#0F0F12 100%); color:#fff; padding:74px 0 66px; text-align:center;}
+  .mark{width:96px; height:96px; border-radius:22.4%; overflow:hidden; margin:0 auto 26px;
+        box-shadow:0 10px 34px rgba(0,0,0,.42);}
+  .mark svg{display:block; width:100%; height:100%;}
+  h1{font-size:40px; line-height:1.12; font-weight:700; letter-spacing:-0.028em; margin:0 0 6px;}
+  .zh{font-size:17px; color:#a1a1a8; margin:0 0 22px; letter-spacing:0.04em;}
+  .tagline{font-size:21px; line-height:1.45; color:#f0f0f2; margin:0 auto 28px; max-width:520px; font-weight:450; letter-spacing:-0.016em;}
+  .badges{display:flex; gap:9px; justify-content:center; flex-wrap:wrap;}
+  .badge{font-size:12.5px; color:#c9c9d1; border:1px solid rgba(255,255,255,.18);
+         border-radius:999px; padding:5px 13px; letter-spacing:0;}
+
+  /* sections */
+  section{padding:52px 0 4px;}
+  h2{font-size:27px; font-weight:680; letter-spacing:-0.024em; margin:0 0 8px;}
+  .lede{color:var(--sub); font-size:16px; margin:0 0 26px; letter-spacing:-0.008em;}
+  p{margin:0 0 17px;}
+  .card{background:var(--card); border-radius:16px; padding:24px 22px; margin-bottom:14px;
+        box-shadow:0 1px 2px rgba(0,0,0,.05), 0 8px 22px rgba(0,0,0,.035);}
+
+  /* steps */
+  .step{display:flex; gap:16px; padding:17px 0; border-bottom:1px solid var(--line);}
+  .step:last-child{border-bottom:none;}
+  .num{flex:none; width:29px; height:29px; border-radius:50%; background:var(--deep); color:#fff;
+       font-size:13.5px; font-weight:600; display:flex; align-items:center; justify-content:center; margin-top:2px;}
+  .st{font-size:16.5px; font-weight:600; margin:0 0 3px; letter-spacing:-0.014em;}
+  .sd{font-size:15px; color:var(--sub); margin:0; letter-spacing:-0.006em;}
+
+  ul{margin:0; padding-left:20px;}
+  li{margin-bottom:9px; color:var(--sub); font-size:15.5px;}
+  li strong{color:var(--ink); font-weight:600;}
+
+  .stat{display:flex; gap:12px; flex-wrap:wrap; margin:22px 0 6px;}
+  .kpi{flex:1 1 150px; background:var(--card); border-radius:14px; padding:18px 16px;
+       box-shadow:0 1px 2px rgba(0,0,0,.05);}
+  .kn{font-size:26px; font-weight:700; letter-spacing:-0.03em; display:block; margin-bottom:2px;}
+  .kl{font-size:13px; color:var(--faint); line-height:1.4;}
+
+  .note{background:#FFF9EC; border:1px solid #F5E3B8; border-radius:14px; padding:17px 19px;
+        font-size:15px; color:#7A5A16; margin:6px 0 0;}
+  .note strong{color:#5C4110;}
+
+  .phase{border-left:2px solid var(--line); padding:0 0 4px 20px; margin-left:5px;}
+  .ph{position:relative; padding-bottom:24px;}
+  .ph:before{content:''; position:absolute; left:-26px; top:6px; width:9px; height:9px;
+             border-radius:50%; background:var(--deep);}
+  .pt{font-size:13px; color:var(--faint); font-weight:600; letter-spacing:0.03em; margin:0 0 4px;}
+  .ph h3{font-size:17px; font-weight:620; margin:0 0 7px; letter-spacing:-0.016em;}
+  .ph p{font-size:15px; color:var(--sub); margin:0;}
+
+  .arch{display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:11px;}
+  .ac{background:var(--card); border-radius:13px; padding:16px 15px; box-shadow:0 1px 2px rgba(0,0,0,.05);}
+  .an{font-size:14.5px; font-weight:620; margin:0 0 3px; letter-spacing:-0.01em;}
+  .ad{font-size:13.5px; color:var(--sub); margin:0; line-height:1.5;}
+
+  footer{background:var(--deep); color:#fff; margin-top:56px; padding:44px 0 40px; text-align:center;}
+  .fn{font-size:20px; font-weight:640; letter-spacing:-0.02em; margin:0 0 5px;}
+  .fr{font-size:15px; color:#9a9aa2; margin:0 0 3px;}
+  .fm{font-size:14px; color:#6e6e78; margin:16px 0 0;}
+
+  @media (max-width:600px){
+    h1{font-size:32px;} .tagline{font-size:18.5px;} h2{font-size:23px;}
+    .hero{padding:56px 0 50px;} body{font-size:16px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="mark">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" aria-label="Council">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#3E3E44"/><stop offset="1" stop-color="#16161A"/>
+        </linearGradient></defs>
+        <path d="M512,0 C892.8,0 1024,131.2 1024,512 C1024,892.8 892.8,1024 512,1024 C131.2,1024 0,892.8 0,512 C0,131.2 131.2,0 512,0 Z" fill="url(#lg)"/>
+        <g fill="#FFFFFF">
+          <rect x="399" y="212" width="226" height="150" rx="48"/>
+          <path d="M476,354 L512,428 L548,354 Z"/>
+          <rect x="212" y="592" width="226" height="150" rx="48"/>
+          <path d="M370,584 L462,540 L406,614 Z"/>
+          <rect x="586" y="592" width="226" height="150" rx="48"/>
+          <path d="M654,584 L562,540 L618,614 Z"/>
+        </g>
+        <path d="M512,472 L552,512 L512,552 L472,512 Z" fill="#F0B252"/>
+      </svg>
+    </div>
+    <h1>Council AI Meeting Room</h1>
+    <p class="zh">A I 会 议 室</p>
+    <p class="tagline">让多个 AI 开会互相挑错，<br>帮小团队把 AI 初稿变成能交付的内容</p>
+    <div class="badges">
+      <span class="badge">FROM IDEA TO FRONTIER · Top 100</span>
+      <span class="badge">内部自用原型</span>
+      <span class="badge">亚马逊跨境电商</span>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+<section>
+  <h2>我们解决什么</h2>
+  <p class="lede">模型越多，人的判断负担反而越重。</p>
+  <p>一个人现在可以同时用 Claude、Codex、GPT、Grok。可每个模型仍然像一个单独的顾问：各自给出看起来完整的答案，你要自己比较、查错、整合，最后还要自己承担风险。</p>
+  <p>真正难的不是生成，是<strong>上线前那一关</strong>。一个亚马逊新品 Listing 要同时处理产品事实、竞品、关键词、用户评价、平台规则、合规风险、图片方案和 A+ 内容。任何一个环节写错，都是低转化、违规或返工。</p>
+</section>
+
+<section>
+  <h2>产品怎么工作</h2>
+  <p class="lede">一次任务 = 一场有规则的会议</p>
+  <div class="card">
+    <div class="step"><div class="num">1</div><div>
+      <p class="st">提交资料和目标</p>
+      <p class="sd">上传产品图、说明书、竞品资料，系统引导问答补齐缺口，形成带来源和未知项的事实底稿。未知的保持未知，不由模型补写。</p></div></div>
+    <div class="step"><div class="num">2</div><div>
+      <p class="st">多个 AI 独立提案</p>
+      <p class="sd">各席位在互不读取彼此初稿的条件下各写一版，保留不同模型的判断差异。</p></div></div>
+    <div class="step"><div class="num">3</div><div>
+      <p class="st">交叉挑错</p>
+      <p class="sd">每个席位读其他方案，指出具体问题、证据缺口和可能后果。</p></div></div>
+    <div class="step"><div class="num">4</div><div>
+      <p class="st">责任修订与复核</p>
+      <p class="sd">被挑的席位必须回应：采纳、拒绝，还是怎么改。改完交回原审查席复核。</p></div></div>
+    <div class="step"><div class="num">5</div><div>
+      <p class="st">主席收束</p>
+      <p class="sd">汇总已形成的共识，保留未解决的分歧，不替人做最后决定，也不把高风险问题包装成通过。</p></div></div>
+    <div class="step"><div class="num">6</div><div>
+      <p class="st">人工裁决</p>
+      <p class="sd">你批准、部分采用、退回或放弃，写下理由。通过后才能进入图片、Listing 和正式交付。</p></div></div>
+    <div class="step"><div class="num">7</div><div>
+      <p class="st">沉淀决策案例</p>
+      <p class="sd">资料、讨论、你的选择和实际结果组成可追溯案例，为后续更新任务标准提供依据。</p></div></div>
+  </div>
+</section>
+
+<section>
+  <h2>和别的东西有什么不一样</h2>
+  <div class="card">
+    <ul>
+      <li><strong>和普通 AI 聊天：</strong>聊天追求快速回答，Council 追求一份经过反驳、修订和人工裁决的可交付结果。</li>
+      <li><strong>和单一 Agent：</strong>单一 Agent 可能沿着一个错误前提连续执行；Council 让独立席位保留不同看法，再通过明确的挑错和复核协议互相检查。</li>
+      <li><strong>和多模型聚合器：</strong>聚合器把多个答案并排展示；Council 继续完成责任归属、版本修订、主席收束、人工门禁和产物交付。</li>
+      <li><strong>和卖家工具：</strong>Helium 10、Jungle Scout 更适合提供关键词和市场数据；Council 关注上线前把关，它们可以成为上下游，不需要被替代。</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>当前状态</h2>
+  <p class="lede">诚实版本：这还是我们自己的内部工具。</p>
+  <div class="stat">
+    <div class="kpi"><span class="kn">3+1</span><span class="kl">Claude / Codex / Grok 三个讨论席位<br>+ 独立主席席位</span></div>
+    <div class="kpi"><span class="kn">11</span><span class="kl">条一手人工裁决案例<br>9 条采用 · 2 条拒绝</span></div>
+    <div class="kpi"><span class="kn">0</span><span class="kl">外部客户 / 收入 / 融资<br>尚未对外销售</span></div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <ul>
+      <li>本地产品工作区与角色化工作台</li>
+      <li>新品建档、素材上传、引导问答、带来源的产品底稿</li>
+      <li>亚马逊关键词、评论洞察、图片策略、图片方案、Listing 等任务结构</li>
+      <li>独立提案 → 交叉挑错 → 责任修订 → 原席复核 → 主席汇总 → 人工裁决完整流程</li>
+      <li>产物版本、会议记录、运行事件与可回放证据</li>
+      <li>付费调用前确认、人工批准、交付物写回保护</li>
+    </ul>
+  </div>
+  <div class="note"><strong>边界说明：</strong>当前工程已通过大量无付费调用的自动化测试、隔离数据库检查和真实浏览器验收。本地验证通过不等于云端生产部署完成——这正是我们报名这次计划的原因。</div>
+</section>
+
+<section>
+  <h2>目标用户</h2>
+  <div class="card">
+    <ul>
+      <li><strong>第一阶段 · 跨境电商独立创始人与小团队</strong><br>同时负责选品、产品、运营、内容和供应链，已经在用多个 AI，却缺少稳定的审查与交付流程。</li>
+      <li><strong>第二阶段 · 亚马逊品牌团队和服务商</strong><br>需要让运营、设计、合规围绕同一份产品事实协作；服务商最怕资料串用、规则漏用和版本混乱。</li>
+      <li><strong>第三阶段 · 其他知识密集型团队</strong><br>产品研究、品牌内容、咨询、合同初审、投研——都需要读私有资料、让不同角色提意见、保留分歧、由人做最后决定。</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>为什么先做亚马逊</h2>
+  <p>高频、复杂、可衡量、有后果，四个特征同时具备。上线后点击、转化、广告搜索词、退货和评论都能提供反馈——AI 会议室到底有没有减少错误、提高采用率、缩短交付时间，有机会被真实业务验证。</p>
+  <p>而且我们本身就是这个场景的第一位用户。产品每增加一个步骤，都能回到具体任务检查它到底有没有帮上忙。</p>
+</section>
+
+<section>
+  <h2>接下来十二个月</h2>
+  <div class="phase">
+    <div class="ph"><p class="pt">0 – 3 个月</p><h3>一个场景，一个区域，三到五个团队</h3>
+      <p>只做亚马逊 Listing 上线前审查。把本地单用户模型接入层替换为可计量的服务端 API 与 Amazon Bedrock 混合接入，在单一区域部署首个云端试点，邀请 3–5 个跨境电商团队封闭试点。</p></div>
+    <div class="ph"><p class="pt">3 – 6 个月</p><h3>把任务卡和决策案例库做稳</h3>
+      <p>完成 Listing、关键词、评论洞察、图片策略、A+ 的稳定任务卡，建立真实决策案例库，为团队提供角色、权限、项目隔离和审计记录，找到首批愿意持续使用并付费的用户。</p></div>
+    <div class="ph"><p class="pt">6 – 12 个月</p><h3>定价、领域包、相邻场景</h3>
+      <p>根据真实使用结果确定订阅与团队版价格，把有效的亚马逊规则整理成第一个正式领域包，选择一个相邻场景做小规模验证，建立英文产品介绍与海外试点支持。</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>我们怎么衡量成败</h2>
+  <p class="lede">不看模型调用次数，也不看生成字数。</p>
+  <div class="card">
+    <ul>
+      <li>AI 会议发现了多少会影响上线的事实、合规或表达问题</li>
+      <li>人工最终采用了多少条会议建议</li>
+      <li>从资料进入到可审稿版本用了多长时间</li>
+      <li>用户为了修正 AI 产物返工了几次</li>
+      <li>相同错误是否在后续会议中减少</li>
+      <li>试点用户是否愿意把下一次真实任务继续交给系统</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>为什么需要 AWS</h2>
+  <p class="lede">以下为待架构师验证的目标架构，尚未接入现有产品。</p>
+  <div class="arch">
+    <div class="ac"><p class="an">ECS / Fargate</p><p class="ad">运行长时间的多阶段会议任务</p></div>
+    <div class="ac"><p class="an">Step Functions</p><p class="ad">表达独立提案、并行挑错、阶段等待、失败恢复与人工批准——原生支持等待人工回调</p></div>
+    <div class="ac"><p class="an">Bedrock + Knowledge Bases</p><p class="ad">接入模型与带来源的企业知识</p></div>
+    <div class="ac"><p class="an">Amazon S3</p><p class="ad">保存原始资料、会议产物与版本文件</p></div>
+    <div class="ac"><p class="an">EventBridge / SQS / CloudWatch</p><p class="ad">解耦长任务、重试与成本观测</p></div>
+    <div class="ac"><p class="an">IAM / KMS / Cognito</p><p class="ad">租户、项目、任务三层数据隔离与身份保护</p></div>
+  </div>
+  <p style="margin-top:20px">最关键的一步，是把本地基于订阅的模型接入层替换成服务端可计量的 API 与 Bedrock 混合路线，并重新计算单场会议的成本模型。这也是我们最希望 AWS 架构师参与的决策。</p>
+</section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <p class="fn">张静伟</p>
+    <p class="fr">创始人 · Council AI Meeting Room</p>
+    <p class="fm">项目由一名长期亲自负责亚马逊跨境业务的创始人主导。<br>创始人既是第一位用户，也承担产品方向、业务资料、人工裁决和验收。</p>
+  </div>
+</footer>
+
+</body>
+</html>
